@@ -1,0 +1,9 @@
+原作者 yang0
+原仓库 https://github.com/yang0/handraw-style
+核对版本 https://github.com/yang0/handraw-style/tree/bd73e2c9e0fd030d9a97cfe9b3fd45037b7fcc97
+该版本包含 MIT 许可。现行含署名要求的许可全文见 LICENSE.txt。
+
+50 张参考图保留旧画廊编号。每张包内原图均按上游 Git blob 校验值验证，素材清单.tsv 记录原路径和校验值。遮盖、裁切与重新构图均未应用到原图。预览图由原图缩小生成。
+参考图按原仓库所附许可收录。未对风格条目涉及的第三方作者原作或商标主张额外授权。
+
+离线使用时请先解压整个 ZIP，再双击 index.html。搜索可输入编号、英文风格名或中文特征。

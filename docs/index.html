@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Penny 课堂风格画廊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163743;background:#f7f6ef;font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1072px;margin:auto;padding:22px 24px}header{padding-top:44px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.15;margin:0}p{margin:.65em 0}input,button{font:inherit;border:1px solid #678783;border-radius:8px;background:#fff;color:#163743;padding:.55em .75em}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}input{width:min(100%,28em)}a{color:#00615b}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a25c10;outline-offset:3px}.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{justify-content:center;padding:25px 0 0}#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}article{border:1px solid #cbd8d0;border-radius:12px;background:#fff;overflow:hidden}article a{display:grid;text-decoration:none;color:inherit}article a:hover span{text-decoration:underline}article img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f3f1e8}article strong{padding:.65em 12px 0;color:#00615b}article span{padding:0 12px .85em}dialog{border:0;border-radius:12px;padding:14px;max-width:94vw;max-height:94vh;box-shadow:0 8px 45px #0004}dialog::backdrop{background:#142b30bb}dialog img{display:block;max-width:100%;max-height:73vh;margin:10px auto;object-fit:contain}dialog .bar{justify-content:space-between}footer{font-size:.9rem}
+</style></head><body>
+<header><h1>Penny 课堂风格画廊</h1><p>输入课堂编号或风格关键词，点击图片查看参考原图。</p>
+<div class="bar"><label for="query">查找</label><input id="query" type="search" placeholder="例如 155、水粉、Watercolor"><button type="button" data-style="155">#155 社论涂鸦</button><button type="button" data-style="226">#226 水粉绘本</button></div></header>
+<main><p id="result" role="status"></p><div id="gallery"></div>
+<nav aria-label="分页"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></nav></main>
+<dialog id="preview" aria-labelledby="preview-title"><div class="bar"><strong id="preview-title"></strong><form method="dialog"><button autofocus>关闭</button></form></div><img id="original" alt=""><a id="file" download>下载原图</a></dialog>
+<footer>原作者 yang0 · <a href="https://github.com/yang0/handraw-style">原仓库</a> · <a href="LICENSE.txt">许可</a> · <a href="来源与许可.txt">素材说明</a></footer>
+<template id="cards">
+<article data-search="001 Playful Deadpan Doodle 松散黑线、怪萌人物、少量点色、白底、日常吐槽与尴尬幽默；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；表情偏冷脸、尴尬或突然夸张，姿态要有明确喜剧节奏，避免统一的可爱微笑。"><a href="参考图/001.png" aria-label="查看 #001 原图"><img width="320" height="240" src="预览图/001.webp" alt=""><strong>#001</strong><span>Playful Deadpan Doodle</span></a></article>
+<article data-search="009 Raw Zine Diary Cartoon 粗糙手帐、Zine 感、手写字、原始情绪、反精致；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；保留纸纹、颗粒、套印或手工媒介的不完美，强化独立出版物的触感。"><a href="参考图/009.png" aria-label="查看 #009 原图"><img width="320" height="240" src="预览图/009.webp" alt=""><strong>#009</strong><span>Raw Zine Diary Cartoon</span></a></article>
+<article data-search="012 Minimal Visual-Pun Editorial 极简概念设计、物体重解释、视觉双关、脑洞型构图；脸部与服装主动做减法，依靠清楚轮廓、眼口和少量关键形状建立人物辨识度；表情与肢体动作要服从该风格的人格机制，避免回落为统一的标准Q版表情。"><a href="参考图/012.png" aria-label="查看 #012 原图"><img width="320" height="240" src="预览图/012.webp" alt=""><strong>#012</strong><span>Minimal Visual-Pun Editorial</span></a></article>
+<article data-search="016 Raw Emotional Internet Doodle 粗糙黑线、极简人体、心理情绪、自嘲式互联网漫画；脸部与服装主动做减法，依靠清楚轮廓、眼口和少量关键形状建立人物辨识度；保留纸纹、颗粒、套印或手工媒介的不完美，强化独立出版物的触感。"><a href="参考图/016.png" aria-label="查看 #016 原图"><img width="320" height="240" src="预览图/016.webp" alt=""><strong>#016</strong><span>Raw Emotional Internet Doodle</span></a></article>
+<article data-search="020 Low-Fi Frenzy Cartoon 粗糙鼠绘感、黑色乱发、极端大眼大嘴、粉色大色块、单人失控动作；保留低保真数字涂画的不规整轮廓和直接粗粝的互联网幽默。"><a href="参考图/020.png" aria-label="查看 #020 原图"><img width="320" height="240" src="预览图/020.webp" alt=""><strong>#020</strong><span>Low-Fi Frenzy Cartoon</span></a></article>
+<article data-search="024 Geometric Fashion Deadpan 夸张大头、松散黑色短线、冷面人物、横条纹上衣、灰黑与浅色块；人物比例故意不协调，依靠简化脸部和粗略纹理形成时尚而疏离的幽默感。"><a href="参考图/024.png" aria-label="查看 #024 原图"><img width="320" height="240" src="预览图/024.webp" alt=""><strong>#024</strong><span>Geometric Fashion Deadpan</span></a></article>
+<article data-search="027 Underground Crosshatched Grotesque Cartoon 黑色密排线、粗重轮廓、坐姿人物、夸张而不修饰的人体比例；皮肤、头发和衣物依靠密集交叉排线塑造，带有地下漫画的粗粝与怪诞。"><a href="参考图/027.png" aria-label="查看 #027 原图"><img width="320" height="240" src="预览图/027.webp" alt=""><strong>#027</strong><span>Underground Crosshatched Grotesque Cartoon</span></a></article>
+<article data-search="031 High-Contrast Black-White Memoir Cartoon 黑白高对比、粗黑剪影、盘坐女性、简化五官、大片纯黑服装；人物姿态直接而静止，依靠白色脸部和黑色轮廓形成克制的回忆录漫画感。"><a href="参考图/031.png" aria-label="查看 #031 原图"><img width="320" height="240" src="预览图/031.webp" alt=""><strong>#031</strong><span>High-Contrast Black-White Memoir Cartoon</span></a></article>
+<article data-search="036 Loose Ink-and-Wash Storybook 抖动墨线、松散水彩、四肢夸张、动作极灵、快速速写感。"><a href="参考图/036.png" aria-label="查看 #036 原图"><img width="320" height="240" src="预览图/036.webp" alt=""><strong>#036</strong><span>Loose Ink-and-Wash Storybook</span></a></article>
+<article data-search="040 Crosshatched Wild Storybook 细线排线、怪物造型、童话荒诞、毛茸茸纹理。"><a href="参考图/040.png" aria-label="查看 #040 原图"><img width="320" height="240" src="预览图/040.webp" alt=""><strong>#040</strong><span>Crosshatched Wild Storybook</span></a></article>
+<article data-search="042 Naturalist Watercolor Animal Storybook 精细水彩、自然主义动物、古典绘本、柔和纸张感。"><a href="参考图/042.png" aria-label="查看 #042 原图"><img width="320" height="240" src="预览图/042.webp" alt=""><strong>#042</strong><span>Naturalist Watercolor Animal Storybook</span></a></article>
+<article data-search="046 Bold Geometric Picturebook 几何块面、极简轮廓、高饱和色、强剪影；脸部与服装主动做减法，依靠清楚轮廓、眼口和少量关键形状建立人物辨识度；配色使用少量高纯度撞色和平涂，让人物剪影和服装保持强图形对比。"><a href="参考图/046.png" aria-label="查看 #046 原图"><img width="320" height="240" src="预览图/046.webp" alt=""><strong>#046</strong><span>Bold Geometric Picturebook</span></a></article>
+<article data-search="049 Dreamlike Surreal Storybook 柔和手绘笔触、轻微超现实人物、低饱和梦境配色、安静叙事气质；人物轮廓简洁清楚，比例略诗意变形，表情克制偏沉静，留出白底与空间感，避免过于指向单一作者的独特怪脸机制。"><a href="参考图/049.png" aria-label="查看 #049 原图"><img width="320" height="240" src="预览图/049.webp" alt=""><strong>#049</strong><span>Dreamlike Surreal Storybook</span></a></article>
+<article data-search="051 Expressive Character Sketch Cartoon 速写式手绘线条、夸张但亲切的人物表演、清楚外轮廓与鲜明性格；脸部结构简化，眉眼嘴主导情绪，动作有动画草图般弹性和节奏，适合做高人格角色，避免过度逼近具体作者角色设计。"><a href="参考图/051.png" aria-label="查看 #051 原图"><img width="320" height="240" src="预览图/051.webp" alt=""><strong>#051</strong><span>Expressive Character Sketch Cartoon</span></a></article>
+<article data-search="054 Geometric European Clear-Line Figure 几何化清线人物、现代主义图形秩序、简洁建筑感服装与姿态；以圆方弧线组织角色，平涂色块干净，表情直接而克制，整体更偏欧洲平面设计人物感，避免过强的单一作者指纹。"><a href="参考图/054.png" aria-label="查看 #054 原图"><img width="320" height="240" src="预览图/054.webp" alt=""><strong>#054</strong><span>Geometric European Clear-Line Figure</span></a></article>
+<article data-search="055 Chaotic Color Doodle Crowd 即兴彩色 Doodle、怪物人物、粗轮廓、高密度快乐混乱；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；表情与肢体动作要服从该风格的人格机制，避免回落为统一的标准Q版表情。"><a href="参考图/055.png" aria-label="查看 #055 原图"><img width="320" height="240" src="预览图/055.webp" alt=""><strong>#055</strong><span>Chaotic Color Doodle Crowd</span></a></article>
+<article data-search="060 Negative-Space Visual-Pun Graphic 负空间、双重图像、极少颜色、视觉双关；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；表情与肢体动作要服从该风格的人格机制，避免回落为统一的标准Q版表情。"><a href="参考图/060.png" aria-label="查看 #060 原图"><img width="320" height="240" src="预览图/060.webp" alt=""><strong>#060</strong><span>Negative-Space Visual-Pun Graphic</span></a></article>
+<article data-search="063 Rough Cut-Paper Modernist Graphic 剪纸般粗粝几何形、强符号、极少元素。"><a href="参考图/063.png" aria-label="查看 #063 原图"><img width="320" height="240" src="预览图/063.webp" alt=""><strong>#063</strong><span>Rough Cut-Paper Modernist Graphic</span></a></article>
+<article data-search="067 Decorative Retro Commercial Illustration 复古商业插画、装饰线条、怪人物、印刷感。"><a href="参考图/067.png" aria-label="查看 #067 原图"><img width="320" height="240" src="预览图/067.webp" alt=""><strong>#067</strong><span>Decorative Retro Commercial Illustration</span></a></article>
+<article data-search="071 Bold Kinetic Street-Pictogram 粗黑连续轮廓、动态小人、高动作、街头图腾。"><a href="参考图/071.png" aria-label="查看 #071 原图"><img width="320" height="240" src="预览图/071.webp" alt=""><strong>#071</strong><span>Bold Kinetic Street-Pictogram</span></a></article>
+<article data-search="076 Angular Expressive Figure Line 断裂敏感线条、细瘦人体、扭曲姿态、强情绪。"><a href="参考图/076.png" aria-label="查看 #076 原图"><img width="320" height="240" src="预览图/076.webp" alt=""><strong>#076</strong><span>Angular Expressive Figure Line</span></a></article>
+<article data-search="083 Dynamic East-Asian Ink Editorial 流动墨线、东方笔意、强动作、现代 Editorial；保留明显手绘笔压、停顿与轻微不齐整感，让轮廓产生真实纸上绘制的节奏；线条带书写性与留白意识，衣褶、发丝和姿势顺势流动，东方感来自形与节奏。"><a href="参考图/083.png" aria-label="查看 #083 原图"><img width="320" height="240" src="预览图/083.webp" alt=""><strong>#083</strong><span>Dynamic East-Asian Ink Editorial</span></a></article>
+<article data-search="089 Showa Everyday Family Comic 昭和家庭漫画、简洁线条、日常观察。"><a href="参考图/089.png" aria-label="查看 #089 原图"><img width="320" height="240" src="预览图/089.webp" alt=""><strong>#089</strong><span>Showa Everyday Family Comic</span></a></article>
+<article data-search="094 Ornate Strange Botanical Ink 精密钢笔、奇异动植物、古典怪萌、细节密集；保留明显手绘笔压、停顿与轻微不齐整感，让轮廓产生真实纸上绘制的节奏；表情与肢体动作要服从该风格的人格机制，避免回落为统一的标准Q版表情。"><a href="参考图/094.png" aria-label="查看 #094 原图"><img width="320" height="240" src="预览图/094.webp" alt=""><strong>#094</strong><span>Ornate Strange Botanical Ink</span></a></article>
+<article data-search="101 Clean Young-Lifestyle Manga Line 清秀线稿、年轻女性、轻宅生活感；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；人物姿态松弛自然，服装靠清楚剪影体现时尚感，避免模板化甜美脸。"><a href="参考图/101.png" aria-label="查看 #101 原图"><img width="320" height="240" src="预览图/101.webp" alt=""><strong>#101</strong><span>Clean Young-Lifestyle Manga Line</span></a></article>
+<article data-search="105 Fast Family-Essay Sketch 家庭 Essay、快速线稿、日常观察；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；表情与肢体动作要服从该风格的人格机制，避免回落为统一的标准Q版表情。"><a href="参考图/105.png" aria-label="查看 #105 原图"><img width="320" height="240" src="预览图/105.webp" alt=""><strong>#105</strong><span>Fast Family-Essay Sketch</span></a></article>
+<article data-search="112 Minimal Daily-Life Girl Line 极简女生日常、细线、低干扰构图；脸部与服装主动做减法，依靠清楚轮廓、眼口和少量关键形状建立人物辨识度；人物姿态松弛自然，服装靠清楚剪影体现时尚感，避免模板化甜美脸。"><a href="参考图/112.png" aria-label="查看 #112 原图"><img width="320" height="240" src="预览图/112.webp" alt=""><strong>#112</strong><span>Minimal Daily-Life Girl Line</span></a></article>
+<article data-search="118 Soft Empathy Social Comic 柔软人物、共感型短漫画、社交媒体情绪；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；配色控制在柔和低刺激色域，用少量点色区分层次，背景保持轻和干净。"><a href="参考图/118.png" aria-label="查看 #118 原图"><img width="320" height="240" src="预览图/118.webp" alt=""><strong>#118</strong><span>Soft Empathy Social Comic</span></a></article>
+<article data-search="124 Gentle Nature Dreambook Illustration 温柔手绘、人与自然、植物动物、梦境色彩；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；表情与肢体动作要服从该风格的人格机制，避免回落为统一的标准Q版表情。"><a href="参考图/124.png" aria-label="查看 #124 原图"><img width="320" height="240" src="预览图/124.webp" alt=""><strong>#124</strong><span>Gentle Nature Dreambook Illustration</span></a></article>
+<article data-search="129 Blue-Orange Grainy Chinese Editorial 蓝橙撞色、颗粒色块、中国现代社论；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；线条带书写性与留白意识，衣褶、发丝和姿势顺势流动，东方感来自形与节奏。"><a href="参考图/129.png" aria-label="查看 #129 原图"><img width="320" height="240" src="预览图/129.webp" alt=""><strong>#129</strong><span>Blue-Orange Grainy Chinese Editorial</span></a></article>
+<article data-search="134 Soft Chinese Watercolor Atmosphere 柔和水彩、中国元素、朦胧光线；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；上色保留透明叠染、柔软边缘和纸纹，允许轻微颜色不均与留白。"><a href="参考图/134.png" aria-label="查看 #134 原图"><img width="320" height="240" src="预览图/134.webp" alt=""><strong>#134</strong><span>Soft Chinese Watercolor Atmosphere</span></a></article>
+<article data-search="140 Modern Eastern Fantasy Character 新国风人物、东方奇幻、现代角色设计；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；线条带书写性与留白意识，衣褶、发丝和姿势顺势流动，东方感来自形与节奏。"><a href="参考图/140.png" aria-label="查看 #140 原图"><img width="320" height="240" src="预览图/140.webp" alt=""><strong>#140</strong><span>Modern Eastern Fantasy Character</span></a></article>
+<article data-search="145 Expressive Girl-Life Internet Comic 女生生活漫画、夸张表情、网络吐槽；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；表情偏冷脸、尴尬或突然夸张，姿态要有明确喜剧节奏，避免统一的可爱微笑。"><a href="参考图/145.png" aria-label="查看 #145 原图"><img width="320" height="240" src="预览图/145.webp" alt=""><strong>#145</strong><span>Expressive Girl-Life Internet Comic</span></a></article>
+<article data-search="150 Dreamy Youth Picturebook Color 绘本色彩、梦境、青春情绪、柔和人物；人物轮廓优先于细节堆砌，脸型、头身比例与手脚形状要形成清楚而独立的视觉语言；配色控制在柔和低刺激色域，用少量点色区分层次，背景保持轻和干净。"><a href="参考图/150.png" aria-label="查看 #150 原图"><img width="320" height="240" src="预览图/150.webp" alt=""><strong>#150</strong><span>Dreamy Youth Picturebook Color</span></a></article>
+<article data-search="155 Editorial Doodle 随手黑线、少量点色、人物 + 概念、白底。"><a href="参考图/155.png" aria-label="查看 #155 原图"><img width="320" height="240" src="预览图/155.webp" alt=""><strong>#155</strong><span>Editorial Doodle</span></a></article>
+<article data-search="156 Loose Ink 不稳定笔压、断续墨线、快速动作、即兴感。"><a href="参考图/156.png" aria-label="查看 #156 原图"><img width="320" height="240" src="预览图/156.webp" alt=""><strong>#156</strong><span>Loose Ink</span></a></article>
+<article data-search="159 French Café Sketch 钢笔速写、细长人物、咖啡馆日常、少量淡彩。"><a href="参考图/159.png" aria-label="查看 #159 原图"><img width="320" height="240" src="预览图/159.webp" alt=""><strong>#159</strong><span>French Café Sketch</span></a></article>
+<article data-search="164 Korean Lifestyle Doodle 柔软细线、奶油色、年轻人物、Instagram 日常。"><a href="参考图/164.png" aria-label="查看 #164 原图"><img width="320" height="240" src="预览图/164.webp" alt=""><strong>#164</strong><span>Korean Lifestyle Doodle</span></a></article>
+<article data-search="168 Crayon Editorial 粗蜡笔、越界填色、颗粒、成人主题 + 儿童画感。"><a href="参考图/168.png" aria-label="查看 #168 原图"><img width="320" height="240" src="预览图/168.webp" alt=""><strong>#168</strong><span>Crayon Editorial</span></a></article>
+<article data-search="171 One-Line Character 连续线、极少结构、现代极简、时尚人物。"><a href="参考图/171.png" aria-label="查看 #171 原图"><img width="320" height="240" src="预览图/171.webp" alt=""><strong>#171</strong><span>One-Line Character</span></a></article>
+<article data-search="177 Deadpan Doodle 人物不演、表情平静、荒谬场景制造笑点。"><a href="参考图/177.png" aria-label="查看 #177 原图"><img width="320" height="240" src="预览图/177.webp" alt=""><strong>#177</strong><span>Deadpan Doodle</span></a></article>
+<article data-search="182 Airy Transparent Watercolor 大量白纸、轻水彩、低覆盖率、柔和湿边。"><a href="参考图/182.png" aria-label="查看 #182 原图"><img width="320" height="240" src="预览图/182.webp" alt=""><strong>#182</strong><span>Airy Transparent Watercolor</span></a></article>
+<article data-search="188 Chinese Retro Lianhuanhua 黑色细线、旧纸、有限色、传统叙事。"><a href="参考图/188.png" aria-label="查看 #188 原图"><img width="320" height="240" src="预览图/188.webp" alt=""><strong>#188</strong><span>Chinese Retro Lianhuanhua</span></a></article>
+<article data-search="193 Cantonese Dim-Sum Guochao 岭南元素、点心、暖橙青绿、生活国潮。"><a href="参考图/193.png" aria-label="查看 #193 原图"><img width="320" height="240" src="预览图/193.webp" alt=""><strong>#193</strong><span>Cantonese Dim-Sum Guochao</span></a></article>
+<article data-search="198 Black-White Pen Deadpan Humor 极简黑线、冷脸人物、大留白、视觉梗。"><a href="参考图/198.png" aria-label="查看 #198 原图"><img width="320" height="240" src="预览图/198.webp" alt=""><strong>#198</strong><span>Black-White Pen Deadpan Humor</span></a></article>
+<article data-search="201 可爱萌系插画风 "><a href="参考图/201.png" aria-label="查看 #201 原图"><img width="320" height="240" src="预览图/201.webp" alt=""><strong>#201</strong><span>可爱萌系插画风</span></a></article>
+<article data-search="210 东方奇幻绘本风 "><a href="参考图/210.png" aria-label="查看 #210 原图"><img width="320" height="240" src="预览图/210.webp" alt=""><strong>#210</strong><span>东方奇幻绘本风</span></a></article>
+<article data-search="218 Quirky 60s-70s Retro Storybook Illustration 60-70年代复古儿童绘本插画感、夸张大眼睛与生动面部特征、粗糙手绘线条、质朴色铅笔/蜡笔颗粒质感、暖调复古配色、简练几何轮廓与怪诞可爱的人物造型。"><a href="参考图/218.png" aria-label="查看 #218 原图"><img width="320" height="240" src="预览图/218.webp" alt=""><strong>#218</strong><span>Quirky 60s-70s Retro Storybook Illustration</span></a></article>
+<article data-search="226 Painterly Gouache Animation Storybook 温暖厚涂水粉动画插画风、松弛可见的干湿画笔笔触、夸张清澈的纯真大眼、温润电影感柔光与雪景氛围、复古绘本与现代动画长片概念美术质感。"><a href="参考图/226.png" aria-label="查看 #226 原图"><img width="320" height="240" src="预览图/226.webp" alt=""><strong>#226</strong><span>Painterly Gouache Animation Storybook</span></a></article>
+<article data-search="245 Classic 80s-90s Heroic Fantasy Cel Anime 80-90年代经典剑与魔法奇幻赛璐珞动画风、纯正手绘赛璐珞质感、红发持剑女勇士与古堡阴影下的重甲战士、古典戏剧性冷暖打光。"><a href="参考图/245.png" aria-label="查看 #245 原图"><img width="320" height="240" src="预览图/245.webp" alt=""><strong>#245</strong><span>Classic 80s-90s Heroic Fantasy Cel Anime</span></a></article>
+</template>
+<script>
+const query = document.querySelector('#query');
+const gallery = document.querySelector('#gallery');
+const cards = [...document.querySelector('#cards').content.children];
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const preview = document.querySelector('#preview');
+const original = document.querySelector('#original');
+const pageSize = 12;
+let page = 0;
+function render() {
+  const term = query.value.trim().toLowerCase().replace(/^#/, '');
+  const matches = cards.filter(card => card.dataset.search.toLowerCase().includes(term));
+  const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+  page = Math.min(page, pages - 1);
+  gallery.replaceChildren(...matches.slice(page * pageSize, (page + 1) * pageSize).map(card => card.cloneNode(true)));
+  document.querySelector('#result').textContent = matches.length ? `共 ${matches.length} 种风格` : '没有找到该风格。';
+  document.querySelector('#page').textContent = `${page + 1} / ${pages}`;
+  prev.disabled = page === 0;
+  next.disabled = page >= pages - 1;
+}
+function search() { page = 0; render(); }
+query.addEventListener('input', search);
+document.querySelectorAll('[data-style]').forEach(button => button.addEventListener('click', () => {
+  query.value = button.dataset.style;
+  search();
+}));
+prev.addEventListener('click', () => { page -= 1; render(); });
+next.addEventListener('click', () => { page += 1; render(); });
+gallery.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const title = [...link.querySelectorAll('strong,span')].map(node => node.textContent).join(' ');
+  document.querySelector('#preview-title').textContent = title;
+  original.alt = title;
+  original.src = link.href;
+  document.querySelector('#file').href = link.href;
+  preview.showModal();
+});
+preview.addEventListener('close', () => original.removeAttribute('src'));
+render();
+</script></body></html>
