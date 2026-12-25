@@ -2,7 +2,6 @@
 
 50 张课堂配图参考，沿用原画廊编号，含 #155 和 #226。
 
-- [打开在线画廊](https://penny-0531.github.io/penny-classroom-style-gallery/)
 - [下载离线学员包](https://github.com/penny-0531/penny-classroom-style-gallery/releases/latest/download/Penny-Style-Gallery-50.zip)
 
 解压后双击 `index.html`。搜索编号或风格词，点击卡片查看参考原图。
